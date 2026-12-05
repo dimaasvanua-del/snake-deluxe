@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07130d">
+  <title>Snake Deluxe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="game">
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <section id="mainMenu" class="main-menu">
+
+    <div class="menu-logo">
+      <div class="snake-logo">🐍</div>
+      <h1>SNAKE <span>DELUXE</span></h1>
+      <p>THE ULTIMATE SNAKE GAME</p>
+    </div>
+
+    <div class="menu-profile">
+      <div>🏆 Рекорд: <span id="record">0</span></div>
+      <div>🪙 Монеты: <span id="coins">0</span></div>
+    </div>
+
+    <button id="start" class="play-button">
+      ▶ ИГРАТЬ
+    </button>
+
+    <div class="menu-grid">
+      <button id="shopButton">🎨<span>Скины</span></button>
+      <button id="mapButton">🌍<span>Карты</span></button>
+      <button id="bonusMenuButton">⚡<span>Бонусы</span></button>
+      <button id="missionMenuButton">🎯<span>Задания</span></button>
+      <button id="achievementMenuButton">🏆<span>Достижения</span></button>
+      <button id="leaderboardMenuButton">🥇<span>Рекорды</span></button>
+      <button id="dailyMenuButton">🎁<span>Награда</span></button>
+      <button id="settingsMenuButton">⚙️<span>Настройки</span></button>
+    </div>
+
+    <div class="menu-footer">
+      SNAKE DELUXE • VERSION 1.0
+    </div>
+  </section>
+
+  <!-- ИГРОВОЙ ЭКРАН -->
+  <section id="gameScreen" class="game-screen hidden">
+
+    <header class="header">
+      <h1>🐍 SNAKE DELUXE</h1>
+
+      <div class="stats">
+        <div>Счёт: <span id="score">0</span></div>
+        <div>Рекорд: <span id="gameRecord">0</span></div>
+        <div>Монеты: <span id="gameCoins">0</span></div>
+      </div>
+    </header>
+
+    <div class="game-info">
+      <span>Уровень: <span id="level">1</span></span>
+      <span>Сложность: <span id="difficulty">Нормально</span></span>
+    </div>
+
+    <div class="board-wrapper">
+      <canvas id="board" width="400" height="400"></canvas>
+
+      <div id="message" class="message hidden">
+        <h2>Игра окончена!</h2>
+        <p>Твой результат: <span id="finalScore">0</span></p>
+        <button id="restartButton">ИГРАТЬ СНОВА</button>
+        <button id="backToMenuButton">В МЕНЮ</button>
+      </div>
+
+      <div id="pauseScreen" class="message hidden">
+        <h2>ПАУЗА</h2>
+        <button id="resume">ПРОДОЛЖИТЬ</button>
+        <button id="pauseMenuButton">В МЕНЮ</button>
+      </div>
+    </div>
+
+    <div class="game-buttons">
+      <button id="pauseButton">⏸ Пауза</button>
+      <button id="gameShopButton">🎨 Скины</button>
+      <button id="gameMenuButton">⌂ Меню</button>
+    </div>
+
+    <!-- УПРАВЛЕНИЕ -->
+    <div class="controls">
+      <div>
+        <button data-dir="up">▲</button>
+      </div>
+      <div>
+        <button data-dir="left">◀</button>
+        <button data-dir="down">▼</button>
+        <button data-dir="right">▶</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- МАГАЗИН СКИНОВ -->
+  <section id="shop" class="panel hidden">
+    <h2>🎨 МАГАЗИН СКИНОВ</h2>
+    <div id="skins"></div>
+    <button id="closeShop">НАЗАД</button>
+  </section>
+
+  <!-- МАГАЗИН КАРТ -->
+  <section id="maps" class="panel hidden">
+    <h2>🌍 МАГАЗИН КАРТ</h2>
+    <div id="mapList"></div>
+    <button id="closeMaps">НАЗАД</button>
+  </section>
+
+  <!-- БОНУСЫ -->
+  <section id="bonuses" class="panel hidden">
+    <h2>⚡ БОНУСЫ</h2>
+    <div class="bonus-buttons">
+      <button id="magnetButton">🧲 Магнит</button>
+      <button id="slowButton">🐢 Замедление</button>
+      <button id="speedButton">⚡ Ускорение</button>
+    </div>
+    <button id="closeBonuses">НАЗАД</button>
+  </section>
+
+  <!-- ЗАДАНИЯ -->
+  <section id="missions" class="panel hidden">
+    <h2>🎯 ЗАДАНИЯ</h2>
+    <div id="missionList"></div>
+    <button id="closeMissions">НАЗАД</button>
+  </section>
+
+  <!-- ДОСТИЖЕНИЯ -->
+  <section id="achievements" class="panel hidden">
+    <h2>🏆 ДОСТИЖЕНИЯ</h2>
+    <div id="achievementList"></div>
+    <button id="closeAchievements">НАЗАД</button>
+  </section>
+
+  <!-- РЕКОРДЫ -->
+  <section id="leaderboard" class="panel hidden">
+    <h2>🥇 РЕКОРДЫ</h2>
+    <div id="leaderboardList"></div>
+    <button id="closeLeaderboard">НАЗАД</button>
+  </section>
+
+  <!-- ЕЖЕДНЕВНАЯ НАГРАДА -->
+  <section id="dailyReward" class="panel hidden">
+    <h2>🎁 ЕЖЕДНЕВНАЯ НАГРАДА</h2>
+    <p id="dailyText">Забери свои монеты!</p>
+    <button id="dailyButton">ПОЛУЧИТЬ +25 МОНЕТ</button>
+    <button id="closeDaily">НАЗАД</button>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section id="settings" class="panel hidden">
+    <h2>⚙️ НАСТРОЙКИ</h2>
+
+    <label>
+      Сложность:
+      <select id="difficultySelect">
+        <option value="easy">Легко</option>
+        <option value="normal" selected>Нормально</option>
+        <option value="hard">Сложно</option>
+      </select>
+    </label>
+
+    <label class="sound-setting">
+      <input type="checkbox" id="soundToggle" checked>
+      Звуки
+    </label>
+
+    <label class="sound-setting">
+      <input type="checkbox" id="musicToggle">
+      Музыка
+    </label>
+
+    <button id="closeSettings">НАЗАД</button>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
